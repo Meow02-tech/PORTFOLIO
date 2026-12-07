@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madelin S. Resulta | Aspiring Software Engineer</title>
+  <meta name="description" content="Portfolio of Madelin S. Resulta, an aspiring software engineer building ordering, logging and reservation systems with Python, HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#0a0610">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Madelin S. Resulta, back to top">M<span>.</span>Resulta</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Header / Hero ===== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="glow glow-1" aria-hidden="true"></div>
+      <div class="glow glow-2" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="hero-role">Aspiring Software Engineer</p>
+          <h1 id="hero-title">Building ideas into digital experiences.</h1>
+          <p class="hero-name">I'm Madelin S. Resulta.</p>
+          <p class="typed-line">
+            <span class="sr-only">I build ordering, logging and reservation systems.</span>
+            <span aria-hidden="true">I build&nbsp;<span class="typed" id="typed">ordering systems</span><span class="caret"></span></span>
+          </p>
+          <p class="hero-bio">I'm passionate about technology, problem-solving, and creating meaningful digital solutions. I'm continuously learning and developing my skills to turn ideas into functional and user-friendly applications.</p>
+          <ul class="hero-links">
+            <!-- TODO: replace each "#" with your real link -->
+            <li><a class="btn btn-solid" href="https://github.com/Meow02-tech" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a class="btn" href="https://www.linkedin.com/in/madelin-resulta-44ba78454" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a class="btn" href="assets/docs/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          </ul>
+        </div>
+        <figure class="hero-photo" id="tilt">
+          <div class="photo-frame">
+            <img src="assets/images/madelin-resulta.jpg" alt="Portrait of Madelin S. Resulta wearing glasses and a black blazer" width="600" height="600">
+          </div>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects"><span></span></a>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title" class="reveal">Projects</h2>
+        <p class="section-intro reveal">Four group systems that replace slow, manual processes with simple software. Select a project to open its details.</p>
+
+        <div class="project-tools reveal">
+          <button class="link-btn" type="button" id="expand-all">Expand all</button>
+          <button class="link-btn" type="button" id="collapse-all">Collapse all</button>
+        </div>
+
+        <div class="projects">
+          <article class="project reveal is-open">
+            <h3>
+              <button class="project-toggle" type="button" aria-expanded="true" aria-controls="p1">
+                <span class="project-title">Point-of-Sale Menu System (Potato Fries)</span>
+                <span class="chev" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <ul class="tags" aria-label="Technologies used"><li>Java</li></ul>
+            <div class="panel" id="p1"><div class="panel-inner">
+              <div class="project-body">
+                <div>
+                  <h4>Problem solved</h4>
+                  <p>Ordering food by hand slows down service, especially during busy hours. This console program lets a customer choose a fries size and flavor, add an optional drink, and see an order summary with the total price before confirming. Invalid choices are rejected, so orders stay accurate.</p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>I was one of the 13 members of Group 4 who developed this program for Computer Programming 1. I helped come up with the idea, took part in writing the Java code, and helped prepare the project documentation.</p>
+                </div>
+              </div>
+              <p class="project-links">
+                <a class="btn btn-solid btn-small" href="https://github.com/Meow02-tech/PORTFOLIO/tree/main/projects/potato-fries-menu-system" target="_blank" rel="noopener">Source code</a>
+              </p>
+              <p class="project-note">Group project. Course: DCIT 22, Cavite State University.</p>
+            </div></div>
+          </article>
+
+          <article class="project reveal">
+            <h3>
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="p2">
+                <span class="project-title">Coffee Ordering System</span>
+                <span class="chev" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <ul class="tags" aria-label="Technologies used"><li>Python</li></ul>
+            <div class="panel" id="p2"><div class="panel-inner">
+              <div class="project-body">
+                <div>
+                  <h4>Problem solved</h4>
+                  <p>Taking coffee orders one by one is slow and easy to get wrong when many customers are waiting. This program shows the iced and hot coffee menu with prices per size, accepts several orders in one session, handles invalid input, and prints every order with the total price.</p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>I was one of the 7 members who built this program for Computer Programming 2. I helped come up with the idea, took part in writing the Python code, and helped prepare the project documentation.</p>
+                </div>
+              </div>
+              <p class="project-links">
+                <a class="btn btn-solid btn-small" href="https://github.com/Meow02-tech/PORTFOLIO/tree/main/projects/coffee-ordering-system" target="_blank" rel="noopener">Source code</a>
+              </p>
+              <p class="project-note">Group project. Course: DCIT 23, Cavite State University.</p>
+            </div></div>
+          </article>
+
+          <article class="project reveal">
+            <h3>
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="p3">
+                <span class="project-title">Visitor Log Book System</span>
+                <span class="chev" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <ul class="tags" aria-label="Technologies used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="panel" id="p3"><div class="panel-inner">
+              <div class="project-body">
+                <div>
+                  <h4>Problem solved</h4>
+                  <p>Paper visitor logbooks take time to fill in, create queues, and make old records hard to find. This web app registers visitors digitally, records check-in and check-out times, shows live totals on a dashboard, lets staff search the logbook, and exports or imports records as an XML backup.</p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>I was part of the group that developed this web app. I helped come up with the idea, took part in writing the HTML, CSS and JavaScript, and helped prepare the project documentation.</p>
+                </div>
+              </div>
+              <p class="project-links">
+                <a class="btn btn-solid btn-small" href="projects/visitor-log-book-system/" target="_blank" rel="noopener">Live demo</a><a class="btn  btn-small" href="https://github.com/Meow02-tech/PORTFOLIO/tree/main/projects/visitor-log-book-system" target="_blank" rel="noopener">Source code</a>
+              </p>
+              <p class="project-note">Group project. The demo stores data in your own browser only.</p>
+            </div></div>
+          </article>
+
+          <article class="project reveal">
+            <h3>
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="p4">
+                <span class="project-title">Hotel Reservation System</span>
+                <span class="chev" aria-hidden="true"></span>
+              </button>
+            </h3>
+            
+            <ul class="tags" aria-label="Technologies used"><li>Python</li><li>FastAPI</li><li>MySQL</li><li>React</li><li>JavaScript</li><li>CSS</li></ul>
+            <div class="panel" id="p4"><div class="panel-inner">
+              <div class="project-body">
+                <div>
+                  <h4>Problem solved</h4>
+                  <p>Booking a hotel the traditional way means inquiring and coordinating manually, which leads to long processing times, communication delays, and hard-to-manage reservation data. This web system streamlines reservations, reduces delays, and saves time for both customers and hotel staff. It has a React front end and a FastAPI back end with a MySQL database, with login, a dashboard, and pages for guests, rooms, staff, reservations, and payments.</p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>I was part of the group that built this system. I helped come up with the idea, took part in writing the code, and helped prepare the project documentation.</p>
+                </div>
+              </div>
+              <p class="project-links">
+                <a class="btn btn-solid btn-small" href="https://github.com/Selajoni/Inojales" target="_blank" rel="noopener">Source code</a>
+              </p>
+              <p class="project-note">Group project. The repository belongs to my teammate (Selajoni).</p>
+            </div></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Technical Skills ===== -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title" class="reveal">Technical skills</h2>
+        <p class="section-intro reveal">Hover or tap a group to light it up.</p>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Programming</h3>
+            <ul><li>Python</li><li>Java</li><li>JavaScript</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Web development</h3>
+            <ul><li>HTML5</li><li>CSS3</li><li>Responsive design</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools</h3>
+            <ul><li>Visual Studio Code</li><li>Git</li><li>GitHub</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>IT fundamentals</h3>
+            <ul><li>Database fundamentals</li><li>System development</li><li>Troubleshooting</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Security awareness</h3>
+            <ul><li>Data protection basics</li><li>IoT and digital security</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Professional skills</h3>
+            <ul><li>Communication</li><li>Teamwork</li><li>Problem-solving</li><li>Time management</li><li>Adaptability</li><li>Attention to detail</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience & Credentials ===== -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 id="experience-title" class="reveal">Experience &amp; credentials</h2>
+        <p class="section-intro reveal">My education, work experience, and the webinars I completed.</p>
+
+        <div class="exp-grid">
+          <div class="exp reveal">
+            <h3>Education</h3>
+            <p class="exp-title">Bachelor of Science in Information Technology</p>
+            <p class="meta">Cavite State University – Bacoor City Campus, Bacoor, Cavite, Philippines</p>
+          </div>
+          <div class="exp reveal">
+            <h3>Work experience</h3>
+            <p class="exp-title">Cashier</p>
+            <p class="meta">Bacoor, Cavite, November 2024 – October 2025</p>
+            <ul class="exp-list">
+              <li>Processed payments and handled daily transactions</li>
+              <li>Assisted customers and provided friendly service</li>
+              <li>Demonstrated reliability, teamwork, and time management</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subhead reveal">Certificates <span>Select one to view it larger</span></h3>
+
+        <ul class="cert-list">
+          <li class="cert reveal">
+            <button class="cert-thumb" type="button" data-full="assets/images/cert-cybersecurity-essentials.jpg" data-alt="Certificate of participation: Cybersecurity Essentials webinar, MV Consultancy, September 20, 2026">
+              <img src="assets/images/cert-cybersecurity-essentials.jpg" alt="Certificate of participation for the Cybersecurity Essentials webinar" loading="lazy" width="600" height="337">
+              <span class="zoom-hint">View certificate</span>
+            </button>
+            <div>
+              <h3>Cybersecurity Essentials: Protect Your Data. Secure Your Business.</h3>
+              <p>Certificate of participation</p>
+              <p class="meta">MV Consultancy, Google Meet, September 20, 2026, 1 hour</p>
+            </div>
+          </li>
+          <li class="cert reveal">
+            <button class="cert-thumb" type="button" data-full="assets/images/cert-connected-but-protected.jpg" data-alt="Certificate of participation: Connected but Protected, Cybersecurity and Digital Security in the Internet of Things, September 26, 2026">
+              <img src="assets/images/cert-connected-but-protected.jpg" alt="Certificate of participation for the Connected but Protected webinar" loading="lazy" width="600" height="424">
+              <span class="zoom-hint">View certificate</span>
+            </button>
+            <div>
+              <h3>Connected but Protected: Cybersecurity and Digital Security in the Internet of Things</h3>
+              <p>Certificate of participation</p>
+              <p class="meta">Ethel Programming Computer Programming Services, Google Meet, September 26, 2026, 2 hours</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <h2 id="contact-title">Let's talk.</h2>
+          <p class="section-intro">Have a project or opportunity in mind? Send me a message.</p>
+          <ul class="contact-list">
+            <li>
+              <span>Email</span>
+              <a href="mailto:madelinresulta@gmail.com">madelinresulta@gmail.com</a>
+              <button class="link-btn" type="button" id="copy-email">Copy email</button>
+            </li>
+            <li>
+              <span>Phone</span>
+              <a href="tel:+639930209783">0993 020 9783</a>
+            </li>
+            <li>
+              <span>Location</span>
+              <p class="loc">Bacoor, Cavite, Philippines</p>
+            </li>
+          </ul>
+          <p class="sr-only" role="status" id="copy-status"></p>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button class="btn btn-solid" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> Madelin S. Resulta</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">Top</button>
+
+  <!-- Certificate viewer -->
+  <dialog id="cert-dialog" aria-label="Certificate viewer">
+    <form method="dialog"><button class="dialog-close" aria-label="Close certificate">Close</button></form>
+    <img id="cert-dialog-img" src="" alt="">
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

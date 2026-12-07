@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visitor Logbook System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-deep: #0a2342;
+      --blue-mid: #1a4480;
+      --blue-bright: #2563eb;
+      --blue-light: #dbeafe;
+      --blue-pale: #eff6ff;
+      --white: #ffffff;
+      --black: #111111;
+      --gray: #6b7280;
+      --border: #bfdbfe;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--blue-pale); color: var(--black); min-height: 100vh; }
+
+    header {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      box-shadow: 0 4px 20px rgba(10, 35, 66, 0.3);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 42px; height: 42px; background: var(--blue-bright); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+
+    nav {
+      background: white;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      padding: 0 2rem;
+    }
+
+    nav button {
+      background: none; border: none; padding: 1rem 1.5rem; font-size: 0.95rem; font-weight: 500;
+      color: var(--gray); cursor: pointer; border-bottom: 3px solid transparent;
+    }
+
+    nav button.active {
+      color: var(--blue-bright);
+      border-bottom-color: var(--blue-bright);
+    }
+
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 12px rgba(37, 99, 235, 0.07);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--blue-deep);
+      margin-bottom: 1.2rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      color: white;
+      border-radius: 12px;
+      padding: 1.3rem;
+      text-align: center;
+    }
+
+    .stat-card.blue-mid { background: linear-gradient(135deg, var(--blue-mid), var(--blue-bright)); }
+    .stat-card.green { background: linear-gradient(135deg, #15803d, #16a34a); }
+    .stat-card.red { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+    .stat-card.sky { background: linear-gradient(135deg, #0369a1, #0284c7); }
+
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    input, select, textarea {
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--blue-pale);
+    }
+
+    .btn {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--blue-bright); color: white; }
+    .btn-outline { background: white; color: var(--blue-bright); border: 1.5px solid var(--blue-bright); }
+    .btn-danger { background: var(--danger); color: white; }
+
+    .table-wrapper { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: linear-gradient(90deg, var(--blue-deep), var(--blue-mid)); color: white; padding: 0.9rem 1rem; text-align: left; }
+    td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-in { background: #dcfce7; color: #166534; }
+    .badge-out { background: #fee2e2; color: #991b1b; }
+
+    .xml-box {
+      background: #0f172a;
+      color: #7dd3fc;
+      padding: 1.5rem;
+      border-radius: 10px;
+      font-family: monospace;
+      white-space: pre;
+      overflow-y: auto;
+      max-height: 500px;
+    }
+
+    #notification {
+      position: fixed;
+      top: 90px; right: 20px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .success { background: #dcfce7; color: #166534; }
+    .error { background: #fee2e2; color: #991b1b; }
+
+    .restore-box {
+      border: 2px dashed var(--blue-bright);
+      padding: 2rem;
+      text-align: center;
+      border-radius: 12px;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📋</div>
+      <div>
+        <h1>Visitor Logbook System by NRR.</h1>
+        <div class="subtitle">Digital Entry & Exit Management</div>
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-outline" style="color:black;border-color:black;margin-right:8px" onclick="exportXML()">⬇ Export XML</button>
+      <button class="btn btn-outline" style="color:black;border-color:black" onclick="document.getElementById('importFile').click()">⬆ Import XML</button>
+      <input type="file" id="importFile" accept=".xml" style="display:none" onchange="importXML(event)"/>
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showSection('dashboard', this)">📊 Dashboard</button>
+    <button onclick="showSection('register', this)">➕ Register Visitor</button>
+    <button onclick="showSection('logbook', this)">📋 Logbook</button>
+    <button onclick="showSection('xml', this)">🗂 XML Data</button>
+  </nav>
+
+  <div id="notification"></div>
+
+  <main>
+
+    <div id="dashboard" class="section active">
+      <div class="stats-row">
+        <div class="stat-card blue-mid"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Visitors</div></div>
+        <div class="stat-card green"><div class="stat-num" id="statIn">0</div><div class="stat-label">Currently Inside</div></div>
+        <div class="stat-card red"><div class="stat-num" id="statOut">0</div><div class="stat-label">Checked Out</div></div>
+        <div class="stat-card sky"><div class="stat-num" id="statToday">0</div><div class="stat-label">Today's Visitors</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔄 Data Recovery</div>
+        <div class="restore-box">
+          <p><strong>Accidentally deleted your data?</strong></p>
+          <button class="btn btn-primary" onclick="document.getElementById('importFile').click()" style="padding:12px 24px; font-size:1.1rem;">
+            📤 Restore from XML Backup
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👤 Recent Visitors</div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Purpose</th><th>Host</th><th>Time In</th><th>Status</th></tr></thead>
+            <tbody id="recentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="register" class="section">
+      <div class="card">
+        <div class="card-title">➕ Register New Visitor</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="fName" placeholder="Juan dela Cruz"></div>
+          <div class="form-group"><label>Contact Number</label><input type="text" id="fContact" placeholder="09123456789"></div>
+          <div class="form-group"><label>Purpose of Visit *</label>
+            <select id="fPurpose">
+              <option value="">— Select —</option>
+              <option>Meeting</option><option>Delivery</option><option>Interview</option>
+              <option>Inquiry</option><option>Maintenance</option><option>Personal</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Person/Department to Visit *</label><input type="text" id="fHost" placeholder="HR Department"></div>
+          <div class="form-group"><label>ID Type</label><select id="fID"><option value="">— Select ID —</option><option>Government ID</option><option>Company ID</option><option>Passport</option></select></div>
+          <div class="form-group"><label>ID Number</label><input type="text" id="fIDNum"></div>
+          <div class="form-group full"><label>Notes</label><textarea id="fNotes" rows="3"></textarea></div>
+        </div>
+        <div style="margin-top:20px">
+          <button class="btn btn-primary" onclick="registerVisitor()">✅ Register & Check In</button>
+          <button class="btn btn-outline" onclick="clearForm()">Clear Form</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="logbook" class="section">
+      <div class="card">
+        <div class="card-title">📋 Visitor Logbook</div>
+        
+        <div style="margin-bottom:15px; display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="text" id="searchInput" placeholder="Search by name, purpose or host..." style="flex:1; padding:12px; border-radius:8px; border:1.5px solid #bfdbfe;" oninput="renderLogbook()">
+          <button class="btn btn-danger" onclick="deleteAllVisitors()">🗑️ Delete All Records</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Purpose</th><th>Host</th><th>Time In</th><th>Time Out</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="logTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="xml" class="section">
+      <div class="card">
+        <div class="card-title">🗂 XML Data</div>
+        <button class="btn btn-primary" onclick="exportXML()">⬇ Export XML Backup</button>
+        <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆ Import XML</button>
+        <button class="btn btn-outline" onclick="refreshXMLView()" style="margin-left:10px">Refresh View</button>
+        <pre class="xml-box" id="xmlView"></pre>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let visitors = JSON.parse(localStorage.getItem('visitors')) || [];
+
+    function saveData() {
+      localStorage.setItem('visitors', JSON.stringify(visitors));
+    }
+
+    function showNotification(msg, type = 'success') {
+      const notif = document.getElementById('notification');
+      notif.textContent = msg;
+      notif.className = type;
+      notif.style.display = 'block';
+      setTimeout(() => notif.style.display = 'none', 4000);
+    }
+
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (id === 'dashboard') renderDashboard();
+      if (id === 'logbook') renderLogbook();
+      if (id === 'xml') refreshXMLView();
+    }
+
+    function registerVisitor() {
+      const name = document.getElementById('fName').value.trim();
+      const purpose = document.getElementById('fPurpose').value;
+      const host = document.getElementById('fHost').value.trim();
+
+      if (!name || !purpose || !host) {
+        showNotification("Please fill all required fields (*)", "error");
+        return;
+      }
+
+      const visitor = {
+        id: 'V' + Date.now().toString().slice(-8),
+        name: name,
+        contact: document.getElementById('fContact').value,
+        purpose: purpose,
+        host: host,
+        idType: document.getElementById('fID').value,
+        idNum: document.getElementById('fIDNum').value,
+        notes: document.getElementById('fNotes').value,
+        timeIn: new Date().toLocaleString('en-US', { hour12: true }),
+        timeOut: null,
+        status: 'In'
+      };
+
+      visitors.unshift(visitor);
+      saveData();
+      clearForm();
+      showNotification("Visitor registered successfully!");
+      renderDashboard();
+      renderLogbook();
+    }
+
+    function clearForm() {
+      document.getElementById('fName').value = '';
+      document.getElementById('fContact').value = '';
+      document.getElementById('fPurpose').value = '';
+      document.getElementById('fHost').value = '';
+      document.getElementById('fID').value = '';
+      document.getElementById('fIDNum').value = '';
+      document.getElementById('fNotes').value = '';
+    }
+
+    function checkOut(id) {
+      const v = visitors.find(vis => vis.id === id);
+      if (v) {
+        v.timeOut = new Date().toLocaleString('en-US', { hour12: true });
+        v.status = 'Out';
+        saveData();
+        renderLogbook();
+        renderDashboard();
+        showNotification("Visitor checked out.");
+      }
+    }
+
+    function deleteVisitor(id) {
+      if (!confirm("Are you sure you want to delete this visitor record?")) return;
+
+      visitors = visitors.filter(v => v.id !== id);
+      saveData();
+      showNotification("Visitor record deleted successfully.", "success");
+      renderDashboard();
+      renderLogbook();
+      refreshXMLView();
+    }
+
+    function deleteAllVisitors() {
+      if (visitors.length === 0) return;
+      if (!confirm("WARNING: This will delete ALL visitor records permanently.\n\nAre you sure?")) return;
+
+      visitors = [];
+      saveData();
+      showNotification("All records have been deleted.", "success");
+      renderDashboard();
+      renderLogbook();
+      refreshXMLView();
+    }
+
+    function renderDashboard() {
+      const total = visitors.length;
+      const inside = visitors.filter(v => v.status === 'In').length;
+      const today = visitors.filter(v => v.timeIn.includes(new Date().toLocaleDateString())).length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statIn').textContent = inside;
+      document.getElementById('statOut').textContent = total - inside;
+      document.getElementById('statToday').textContent = today;
+
+      let html = '';
+      if (visitors.length === 0) {
+        html = `<tr><td colspan="6" style="text-align:center;padding:40px;color:#666">No visitors yet</td></tr>`;
+      } else {
+        visitors.slice(0, 5).forEach((v, i) => {
+          html += `<tr>
+            <td>${i+1}</td>
+            <td>${v.name}</td>
+            <td>${v.purpose}</td>
+            <td>${v.host}</td>
+            <td>${v.timeIn}</td>
+            <td><span class="badge ${v.status==='In' ? 'badge-in' : 'badge-out'}">${v.status}</span></td>
+          </tr>`;
+        });
+      }
+      document.getElementById('recentTable').innerHTML = html;
+    }
+
+    function renderLogbook() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = visitors.filter(v => 
+        v.name.toLowerCase().includes(search) ||
+        v.purpose.toLowerCase().includes(search) ||
+        v.host.toLowerCase().includes(search)
+      );
+
+      let html = '';
+      if (filtered.length === 0) {
+        html = `<tr><td colspan="8" style="text-align:center;padding:40px;color:#666">No records found</td></tr>`;
+      } else {
+        filtered.forEach((v, i) => {
+          html += `<tr>
+            <td>${i+1}</td>
+            <td>${v.name}</td>
+            <td>${v.purpose}</td>
+            <td>${v.host}</td>
+            <td>${v.timeIn}</td>
+            <td>${v.timeOut || '-'}</td>
+            <td><span class="badge ${v.status==='In' ? 'badge-in' : 'badge-out'}">${v.status}</span></td>
+            <td>
+              ${v.status === 'In' ? `<button class="btn btn-outline" onclick="checkOut('${v.id}')">Check Out</button>` : ''}
+              <button class="btn btn-danger" onclick="deleteVisitor('${v.id}')" style="margin-left:5px;">🗑️ Delete</button>
+            </td>
+          </tr>`;
+        });
+      }
+      document.getElementById('logTable').innerHTML = html;
+    }
+
+    function exportXML() {
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<visitors>\n`;
+      visitors.forEach(v => {
+        xml += `  <visitor id="${v.id}">\n`;
+        xml += `    <name>${v.name}</name>\n`;
+        xml += `    <contact>${v.contact||''}</contact>\n`;
+        xml += `    <purpose>${v.purpose}</purpose>\n`;
+        xml += `    <host>${v.host}</host>\n`;
+        xml += `    <timeIn>${v.timeIn}</timeIn>\n`;
+        xml += `    <timeOut>${v.timeOut||''}</timeOut>\n`;
+        xml += `    <status>${v.status}</status>\n`;
+        xml += `  </visitor>\n`;
+      });
+      xml += `</visitors>`;
+
+      const blob = new Blob([xml], { type: 'application/xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `visitor-logbook-backup-${new Date().toISOString().slice(0,10)}.xml`;
+      a.click();
+      showNotification("XML Backup downloaded!");
+    }
+
+    function importXML(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const xmlDoc = new DOMParser().parseFromString(e.target.result, "text/xml");
+          const nodes = xmlDoc.getElementsByTagName("visitor");
+          let count = 0;
+
+          for (let node of nodes) {
+            const name = node.getElementsByTagName("name")[0]?.textContent?.trim();
+            if (!name) continue;
+
+            const visitor = {
+              id: node.getAttribute("id") || 'V' + Date.now(),
+              name: name,
+              contact: node.getElementsByTagName("contact")[0]?.textContent || '',
+              purpose: node.getElementsByTagName("purpose")[0]?.textContent || '',
+              host: node.getElementsByTagName("host")[0]?.textContent || '',
+              timeIn: node.getElementsByTagName("timeIn")[0]?.textContent || new Date().toLocaleString(),
+              timeOut: node.getElementsByTagName("timeOut")[0]?.textContent || null,
+              status: node.getElementsByTagName("status")[0]?.textContent || 'In'
+            };
+
+            if (!visitors.some(v => v.name === visitor.name && v.timeIn === visitor.timeIn)) {
+              visitors.push(visitor);
+              count++;
+            }
+          }
+
+          saveData();
+          showNotification(`✅ Restored ${count} records successfully!`);
+          renderDashboard();
+          renderLogbook();
+          refreshXMLView();
+        } catch(err) {
+          showNotification("❌ Invalid XML file", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function refreshXMLView() {
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<visitors count="${visitors.length}">\n`;
+      visitors.forEach(v => {
+        xml += `  <visitor id="${v.id}">\n    <name>${v.name}</name>\n    <purpose>${v.purpose}</purpose>\n    <host>${v.host}</host>\n  </visitor>\n`;
+      });
+      xml += `</visitors>`;
+      document.getElementById('xmlView').textContent = xml;
+    }
+
+    window.onload = () => {
+      renderDashboard();
+      renderLogbook();
+      refreshXMLView();
+    };
+  </script>
+</body>
+</html>
